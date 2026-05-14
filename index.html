@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FluxIDE | Professional Code Studio</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <link rel="stylesheet" type="text/css" href="assets/css/style.css" />
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+    <script src="src-noconflict/ace.js" type="text/javascript" charset="utf-8"></script>
+  </head>
+  <body>
+    <div class="app-container">
+      <header class="navbar">
+        <div class="brand">
+          <i data-lucide="zap" class="brand-icon"></i>
+          <h1>Flux<span>IDE</span></h1>
+        </div>
+        <div class="actions">
+          <div class="select-wrapper">
+            <i data-lucide="languages" class="select-icon"></i>
+            <select id="myselect" onchange="onSelectChange(this.value.trim())">
+              <option value="53">C++ 17</option>
+              <option value="62">Java 11</option>
+              <option value="70">Python 3</option>
+            </select>
+          </div>
+          <button id="run-btn" class="btn btn-primary">
+            <i data-lucide="play" class="btn-icon"></i>
+            <span>Execute</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="workspace">
+        <div class="editor-pane card">
+          <div class="pane-header">
+            <div class="tab">
+              <i data-lucide="file-code" class="tab-icon"></i>
+              <span>main.code</span>
+            </div>
+          </div>
+          <div id="editor-wrapper">
+            <pre id="editor"></pre>
+          </div>
+        </div>
+
+        <div class="output-pane card">
+          <div class="pane-header">
+            <div class="tab">
+              <i data-lucide="terminal" class="tab-icon"></i>
+              <span>Console Output</span>
+            </div>
+          </div>
+          <div class="output-content">
+            <pre id="ans">Ready to execute...</pre>
+          </div>
+        </div>
+      </main>
+      
+      <footer class="status-bar">
+        <div class="status-item">
+          <i data-lucide="check-circle-2" class="status-icon"></i>
+          <span>Connected to Engine</span>
+        </div>
+        <div class="status-item">
+          <span id="lang-display">C++</span>
+        </div>
+      </footer>
+    </div>
+
+    <script type="text/javascript" src="assets/js/main.js"></script>
+    <script src="texteditor.js"></script>
+    <script>
+      lucide.createIcons();
+
+      function onSelectChange(selectedVal) {
+        const langMap = { "53": "C++", "62": "Java", "70": "Python" };
+        document.getElementById('lang-display').textContent = langMap[selectedVal] || "Unknown";
+        
+        // Reset the run button state
+        const btn = document.getElementById("run-btn");
+        btn.innerHTML = '<i data-lucide="play" class="btn-icon"></i><span>Execute</span>';
+        lucide.createIcons();
+        
+        codeEditor(selectedVal);
+      }
+
+      window.onload = function () {
+        codeEditor("53");
+      };
+
+      // Handle button click for visual feedback
+      document.getElementById("run-btn").addEventListener("click", function() {
+        this.classList.add("loading");
+        this.innerHTML = '<i data-lucide="loader-2" class="btn-icon animate-spin"></i><span>Running...</span>';
+        lucide.createIcons();
+        
+        // The actual click handler is in texteditor.js (jquery selector $("button"))
+        // We just provide visual feedback here
+      });
+    </script>
+  </body>
+</html>
+
